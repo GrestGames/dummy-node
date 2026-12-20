@@ -2,7 +2,7 @@
     "steps": [
       {"kind": "bash:setup", "bash": "npm install"},
       {"kind": "bash:setup", "bash": "echo kratt > /workspace/tmp_from_setup && id -un >> /workspace/tmp_from_setup"},
-      {"kind": "bash:setup", "bash": "apt-get install -y -qq jq", "sudo": true},
+      {"kind": "apt", "packages": ["jq"]},
       {"kind": "bash:up",   "bash": "date +%s.%N >> /workspace/tmp_from_up"},
       {"kind": "backend",  "name": "server", "dir": "server", "bash": "npm run dev", "port": 9000, "expose": "api",
         "build": {"bash": "npm run build", "sources": ["dist/*", "build-info.json"], "stamp": ["build-info.json"], "check": "test -s server.js && test -s package.json"}},
